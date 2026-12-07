@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WAKECONTROL — контроль устройств</title>
+  <meta name="description" content="Рабочая панель учёта и выдачи техники: заявки, статусы, карантин и сроки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <section class="auth" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <p class="brand-mark">WAKECONTROL</p>
+        <h1>Вход в систему учёта</h1>
+        <p class="auth-lead">Зарегистрируйтесь как кладовщик, сотрудник или работник, который берёт устройства.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-tab="login">Вход</button>
+        <button type="button" class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+
+      <form class="auth-form" id="login-form">
+        <label>
+          Логин
+          <input type="text" name="login" autocomplete="username" placeholder="например, ivanov" required />
+        </label>
+        <label>
+          Пароль
+          <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Войти</button>
+        <p class="auth-note">Демо-аккаунты: <code>keeper / 1234</code>, <code>staff / 1234</code>, <code>worker / 1234</code></p>
+      </form>
+
+      <form class="auth-form" id="register-form" hidden>
+        <label>
+          Имя
+          <input type="text" name="name" placeholder="Как отображать в системе" required />
+        </label>
+        <label>
+          Логин
+          <input type="text" name="login" autocomplete="username" placeholder="латиницей, без пробелов" required />
+        </label>
+        <label>
+          Пароль
+          <input type="password" name="password" autocomplete="new-password" placeholder="минимум 4 символа" minlength="4" required />
+        </label>
+        <fieldset class="role-pick">
+          <legend>Роль</legend>
+          <label class="role-option">
+            <input type="radio" name="role" value="keeper" required />
+            <span>
+              <strong>Кладовщик</strong>
+              Выдача, возврат, продление, карантин
+            </span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="staff" />
+            <span>
+              <strong>Сотрудник</strong>
+              Просмотр техники и оформление заявок
+            </span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="worker" />
+            <span>
+              <strong>Работник</strong>
+              Берёт устройства: заявки и свои выдачи
+            </span>
+          </label>
+        </fieldset>
+        <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
+      </form>
+
+      <p class="auth-error" id="auth-error" hidden></p>
+    </div>
+  </section>
+
+  <div id="app-shell" hidden>
+    <header class="top">
+      <div class="brand-wrap">
+        <a class="brand" href="./">WAKECONTROL</a>
+        <span class="brand-sub">контроль устройств</span>
+      </div>
+
+      <div class="user-box">
+        <div class="user-meta">
+          <strong id="user-name"></strong>
+          <span id="user-role"></span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="logout-btn">Выйти</button>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="intro">
+        <h1>Панель учёта техники</h1>
+        <p id="intro-text">
+          Выдача и возврат по серийному номеру. Статусы, заявки, срок до 10 рабочих дней и карантин при повреждении.
+        </p>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="toolbar">
+        <div class="filters" id="filters">
+          <button type="button" class="chip is-active" data-filter="all">Все</button>
+          <button type="button" class="chip" data-filter="stock">На складе</button>
+          <button type="button" class="chip" data-filter="issued">Выдано</button>
+          <button type="button" class="chip" data-filter="quarantine">Карантин</button>
+          <button type="button" class="chip" data-filter="mine" id="mine-filter" hidden>Мои</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Поиск</span>
+          <input id="search-input" type="search" placeholder="Поиск по номеру, типу, имени..." />
+        </label>
+        <p class="hint" id="role-hint"></p>
+      </section>
+
+      <section class="layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Устройства</h2>
+            <span id="device-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="devices">
+              <thead>
+                <tr>
+                  <th>Серийный №</th>
+                  <th>Тип</th>
+                  <th>Статус</th>
+                  <th>Ответственный</th>
+                  <th>Срок</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="device-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Заявки</h2>
+              <span id="request-count"></span>
+            </div>
+            <div id="requests" class="requests"></div>
+          </div>
+
+          <div class="panel log-panel">
+            <div class="panel-head">
+              <h2>Журнал</h2>
+            </div>
+            <ul id="log" class="log"></ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
