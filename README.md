@@ -1,4 +1,32 @@
 <p align="center">
+  <img src="pictures/neverlend.gif" alt="neverlend" width="640">
+</p>
+
+<h2 align="center">Легенды работающие над проектом</h2>
+
+<p align="center">
+  <a href="https://github.com/fakealanwake">
+    <img src="https://avatars.githubusercontent.com/u/231957345?s=80&v=4" width="48" height="48" alt="fakealanwake">
+    <b>fakealanwake</b>
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Arinayue">
+    <img src="https://avatars.githubusercontent.com/u/151366385?s=80&v=4" width="48" height="48" alt="Arinayue">
+    <b>Arinayue</b>
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Blareeeee">
+    <img src="https://avatars.githubusercontent.com/u/225868712?s=80&v=4" width="48" height="48" alt="Blareeeee">
+    <b>Blareeeee</b>
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Bi-like">
+    <img src="https://avatars.githubusercontent.com/u/83627467?s=80&v=4" width="48" height="48" alt="Bi-like">
+    <b>Bi-like</b>
+  </a>
+</p>
+
+<p align="center">
   <img alt="МАИ, практикум" src="https://img.shields.io/badge/%D0%9C%D0%90%D0%98-%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC-1e3a8a?style=flat-square">
   <img alt="Вариант 03" src="https://img.shields.io/badge/%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82-03-2563eb?style=flat-square">
   <img alt="Модель: готовый продукт" src="https://img.shields.io/badge/%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82-15803d?style=flat-square">
@@ -164,6 +192,7 @@ flowchart LR
 │   ├── instruction.pdf       как устроен практикум и что сдавать
 │   └── blank.pdf             пустой бланк
 └── pictures
+    ├── neverlend.gif              гифка в начале README
     ├── prototip_list1.png         первоначальный прототип, лист 1
     ├── utochnenny_prototip.png    уточнённый прототип, лист 4
     ├── prototip_list1_v2.png      черновик той же гипотезы
