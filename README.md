@@ -33,6 +33,10 @@
   <img alt="Горизонт: 324 тыс. ₽" src="https://img.shields.io/badge/%D0%B3%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82-324%20%D1%82%D1%8B%D1%81.%20%E2%82%BD-0f766e?style=flat-square">
 </p>
 
+<p align="center">
+  <img src="pictures/neverlend.gif" alt="" width="480">
+</p>
+
 <h1 align="center">Зеленые арбузы</h1>
 
 <p align="center">
@@ -44,6 +48,37 @@
   Студия выдаёт ноутбуки и проекторы, а таблица не всегда показывает, у кого устройство и в каком оно состоянии.<br>
   Здесь собран путь от первой гипотезы до уточнённого сценария, границ проекта и выбора модели внедрения.
 </p>
+
+## Легенды, работающие над проектом
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/fakealanwake">
+        <img src="https://github.com/fakealanwake.png" width="72" alt="fakealanwake"><br>
+        <sub><b>fakealanwake</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Bi-like">
+        <img src="https://github.com/Bi-like.png" width="72" alt="Bi-like"><br>
+        <sub><b>Bi-like</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Arinayue">
+        <img src="https://github.com/Arinayue.png" width="72" alt="Arinayue"><br>
+        <sub><b>Arinayue</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Blareeeee">
+        <img src="https://github.com/Blareeeee.png" width="72" alt="Blareeeee"><br>
+        <sub><b>Blareeeee</b></sub>
+      </a>
+    </td>
+  </tr>
+</table>
 
 | | |
 | --- | --- |
@@ -92,6 +127,7 @@ flowchart LR
     issued --> back
     back -->|исправно| stock
     back -->|повреждение| quarantine
+<<<<<<< HEAD
 ```
 
 Понятные отказы, которые видит пользователь:
@@ -207,3 +243,5 @@ flowchart LR
 Учебный проект **«Зеленые арбузы»**, вариант 03.  
 Коды участников: **S0042**, **S0045**, **S0030**, **S0038**.  
 Идентификатор проекта: `b138f5ee-78ce-4c6a-8830-f92341b711a2`.
+=======
+>>>>>>> 26f0375d808b0efab4fb668f47f7f1bca7023f47
