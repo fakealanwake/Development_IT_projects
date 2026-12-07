@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="pictures/<neverlend>.gif" alt="Yakusoku no Neverland — The Promised Neverland" width="480">
+  <img src="pictures/neverlend.gif" alt="" width="480">
 </p>
 
 <h1 align="center">Зеленые арбузы</h1>
